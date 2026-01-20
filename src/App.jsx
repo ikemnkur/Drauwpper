@@ -6,21 +6,27 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import NavBar from './components/NavBar';
 // import YourKeys from './pages/YourKeys';
 import Wallet from './pages/Wallet';
-// import CreateKey from './pages/CreateKey';
+import CreateDrop from './pages/CreateDrop';
 // import Unlock from './pages/Unlock';
-// import Earnings from './pages/Earnings';
+import Earnings from './pages/Earnings';
 import Auth from './components/Auth';
 import HelpPage from './pages/HelpPage';
 import Main from './pages/Main';
 import PurchaseHistory from './pages/PurchaseHistory';
-// import Redeem from './pages/Redeem';
+import Redeem from './pages/Redeem';
 import ProtectedRoute from './components/ProtectedRoute';
 import Account from './pages/Account';
+
+import SignUp2Unlock from './pages/SignUp2Unlock';
+import UnlockPreview from './pages/UnlockPreview';
+import LoadingPage from './pages/Loading';
+
+
 // import { fetchUserProfile } from './api/client';
 import { useNavigate } from 'react-router-dom';
 // import YourKeys from './pages/YourKeys';
 // import Listings from './pages/Listing';
-import Purchase from './pages/PurchaseCrypto';
+
 import PurchaseCrypto from './pages/PurchaseCrypto';
 import PurchaseCashApp from './pages/PurchaseCashApp';
 import PurchasePaypal from './pages/PurchasePaypal';
@@ -30,24 +36,16 @@ import Info from './pages/Info';
 
 import LoadingPage from './pages/Loading';
 
-import Plans from './pages/Plans';
-
 import { StripeCheckoutForm, Return } from "./components/Stripe";
-
+import Plans from './pages/Plans';
 
 import Subscribe from './pages/Subscribe';
 import SubscribeConfirmation from './pages/SubscribeConfirmation';
-// import PurchaseCrypto from './pages/PurchaseCrypto';
-// import PurchaseStripe from './pages/PurchaseStripe';
-
 import SubscriptionPlans from './pages/SubscriptionPlans';
 import SubscriptionSuccess from './pages/SubscriptionSuccess';
-import BonusCredits from './pages/BonusCredits';
 import PurchaseStripeSuccessful from './pages/PurchaseStripeSuccesful';
-// import Intro from './pages/Intro';
-//
 
-import { loadStripe } from '@stripe/stripe-js';
+import BonusCredits from './pages/BonusCredits';
 
 import './styles.css';
 import { ToastProvider } from './contexts/ToastContext';
@@ -216,6 +214,17 @@ export default function App() {
 
                 {/* need a redirect or fallback route if not logged in and the user tries to visit a protected route */}
                 <Route path="*" element={<LoadingPage />} />
+
+                {(localStorage.getItem('userdata') ? JSON.parse(localStorage.getItem('userdata')).accountType : null) === 'seller' && (
+              <>
+                 <Route path="/unlock-preview/:id" element={<UnlockPreview />} />
+                <Route path="/earnings" element={<Earnings />} />
+                <Route path="/create-drop" element={<CreateDrop />} />
+                <Route path="/redeem" element={<Redeem />} />
+                <Route path="/listings" element={<Listings />} />
+                <Route path="/account" element={<Account />} />
+              </>
+            )}
 
 
               </Routes>
